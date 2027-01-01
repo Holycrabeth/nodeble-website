@@ -1,45 +1,97 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>Nodeble</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
 <link rel="canonical" href="https://nodeble.com.sg/">
+<meta property="og:title" content="Your next customer may send an agent.">
+<meta property="og:description" content="We help small and medium businesses make their websites work with AI agents.">
+<meta property="og:url" content="https://nodeble.com.sg/">
+<title>Nodeble | Your next customer may send an agent</title>
+<meta name="description" content="We help small and medium businesses make their websites work with AI agents.">
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <style>
-  :root { --bg: #fbfbfa; --fg: #16181a; --muted: #5c6166; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #131516; --fg: #f1f2f2; --muted: #a0a6ab; }
-  }
-  * { box-sizing: border-box; margin: 0; }
-  body {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: grid;
-    align-content: center;
-    padding: 2rem clamp(1.5rem, 10vw, 9rem);
-    background: var(--bg);
-    color: var(--fg);
-    font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  h1 {
-    font-size: clamp(2.75rem, 9vw, 5rem);
-    font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-    margin-bottom: 1.25rem;
-  }
-  p { color: var(--muted); }
-  a { color: var(--fg); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
-  a:hover { text-decoration-thickness: 2px; }
-</style>
-</head>
-<body>
+:root{--bg:#FBF5F0;--sky:#F1DCCF;--mid:#D9B3A2;--clay:#A9705F;--ink:#3E2A26;--soft:#745A52;--light:#F5D597;--pad:clamp(1.25rem,5vw,5rem)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:1.125rem/1.55 Figtree,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.25em}
+a:focus-visible{outline:3px solid var(--clay);outline-offset:4px}
+svg{display:block;width:100%}
+h1,h2,.logo{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;text-wrap:balance}
+.hero{position:relative;background:var(--sky);min-height:min(100svh,920px);overflow:hidden}
+header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:baseline;padding:1.5rem var(--pad)}
+.logo{font-size:1.6rem;font-weight:500;line-height:1}
+.say{position:relative;z-index:1;padding:clamp(1.5rem,5vh,4rem) var(--pad) 2rem}
+h1{font-size:clamp(2.9rem,6.6vw,6.25rem);line-height:.98;max-width:9.5em}
+.say p{margin:1.4rem 0 1.6rem;max-width:25em;color:var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;padding:.8rem 1.4rem;border-radius:6px}
+.btn:hover{background:#82503F}
+.hero svg{position:absolute;inset:auto 0 0;height:60%}
+.row{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:center;padding:clamp(3rem,8vw,7rem) var(--pad) 0}
+.row.flip{grid-template-columns:1fr 1.6fr}.row.flip .art{order:2}
+.art svg{border-radius:6px}
+h2{font-size:clamp(2.1rem,4vw,3.6rem);line-height:1.05;margin-bottom:1rem}
+.row p{color:var(--soft);max-width:28em}
+footer{margin-top:clamp(4rem,9vw,8rem);background:var(--ink);color:var(--bg);padding:clamp(3rem,7vw,6rem) var(--pad) 2.5rem}
+footer a{display:inline-block;font-size:clamp(1.25rem,2.6vw,2.1rem);text-decoration-thickness:1px}
+footer p{color:var(--sky);margin-top:3rem;font-size:1rem}footer small{display:block;color:var(--sky);font-size:.875rem;margin-top:.5rem}
+@media(max-width:820px){.hero{min-height:0}.hero svg{position:static;height:360px}.say{padding-bottom:0}.row,.row.flip{grid-template-columns:1fr}.row.flip .art{order:0}}
+/* one 12s story: agent arrives, door opens, agent goes in */
+.agent{animation:arrive 12s ease-in-out infinite}
+.door{transform-box:fill-box;transform-origin:0 50%;animation:door 12s ease-in-out infinite}
+.hop{animation:hop 1.5s ease-in-out infinite alternate}
+.queue{animation:hop 2.2s ease-in-out infinite alternate}
+.c1{animation:drift 18s ease-in-out infinite alternate}
+@keyframes arrive{0%{transform:translateX(-330px);opacity:0}6%{opacity:1}42%,56%{transform:translateX(-102px)}72%{transform:translateX(0);opacity:1}78%,100%{transform:translateX(0);opacity:0}}
+@keyframes door{0%,44%{transform:scaleX(1)}54%,80%{transform:scaleX(.16)}92%,100%{transform:scaleX(1)}}
+.beam{animation:beam 12s ease-in-out infinite}@keyframes beam{0%,44%{opacity:0}54%,80%{opacity:.55}92%,100%{opacity:0}}
+@keyframes hop{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+@keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(40px)}}
+.b2{animation:pop 8s ease-out infinite}@keyframes pop{0%,18%{opacity:0;transform:translateY(16px)}26%,92%{opacity:1;transform:none}100%{opacity:0}}
+.t1,.t2,.t3{animation:tick 8s ease-out infinite}.t2{animation-delay:.9s}.t3{animation-delay:1.8s}
+@keyframes tick{0%,12%{opacity:0}18%,82%{opacity:1}90%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.agent{transform:translateX(-102px)}.door{transform:scaleX(.16)}}
+</style></head><body>
+<section class="hero">
+<header><span class="logo">Nodeble</span><a href="#contact">Contact</a></header>
+<div class="say"><h1>Your next customer may send an agent.</h1>
+<p>We help small and medium businesses make their websites work with AI agents.</p>
+<a class="btn" href="mailto:services@nodeble.com.sg">Email us</a></div>
+<svg viewBox="0 0 1440 540" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A small AI agent carrying a shopping bag arrives at a little shop and the door opens for it">
+<defs><g id="bot"><path d="M-17 -16V-2M17 -16V-2" stroke="#3E2A26" stroke-width="9" stroke-linecap="round"/><path d="M0 -84V-98" stroke="#3E2A26" stroke-width="5"/><circle cy="-101" r="7" fill="#F5D597"/><rect x="-40" y="-86" width="80" height="74" rx="30"/><rect x="-27" y="-72" width="58" height="40" rx="19" fill="#FBF5F0"/><g fill="#3E2A26"><circle cx="-9" cy="-55" r="4.5"/><circle cx="13" cy="-55" r="4.5"/></g><path d="M-5 -45q7 7 14 0" fill="none" stroke="#3E2A26" stroke-width="3.5" stroke-linecap="round"/></g></defs>
+<g class="c1" fill="#FBF5F0"><path d="M730 92a30 30 0 0 1 57-14a39 39 0 0 1 73 8a24 24 0 0 1 20 42H738a19 19 0 0 1-8-36z"/></g>
+<path d="M0 400Q260 300 560 370T1060 290T1440 330V540H0z" fill="#E6C8B9"/>
+<path d="M0 445Q300 375 700 420T1440 380V540H0z" fill="#D9B3A2"/>
+<g fill="#A9705F"><path d="M690 452q-44-90 0-172q44 82 0 172z"/><path d="M748 452q-30-62 0-116q30 54 0 116z"/><path d="M1385 452q-46-100 0-190q46 90 0 190z"/></g>
+<path d="M0 450H1440V540H0z" fill="#A9705F"/>
+<!-- shop -->
+<path d="M940 160h380v292H940z" fill="#FBF5F0"/><path d="M922 130h416v34H922z" fill="#3E2A26"/>
+<path d="M980 262h96v190h-96z" fill="#F5D597"/>
+<path class="beam" d="M980 452h96l40 50H900z" fill="#F5D597" opacity=".55"/>
+<g class="agent"><g transform="translate(1028 450)"><g class="hop"><use href="#bot" fill="#A9705F"/><path d="M-56 -36v-8a9 9 0 0 1 18 0v8" fill="none" stroke="#3E2A26" stroke-width="4"/><path d="M-64 -36h34l-4 30h-26z" fill="#F5D597"/></g></g></g>
+<g class="door"><path d="M980 262h96v190h-96z" fill="#3E2A26"/><path d="M994 278h68v74h-68z" fill="#D9B3A2"/><circle cx="1062" cy="372" r="5" fill="#F5D597"/></g>
+<path d="M1112 262h172v122h-172z" fill="#F5D597"/><path d="M1194 262h8v122h-8z" fill="#FBF5F0"/>
+<g fill="#A9705F"><path d="M1132 384v-38h40v38z"/><path d="M1222 384v-56q16-20 32 0v56z"/></g>
+<path d="M1102 384h192v14h-192z" fill="#3E2A26"/>
+<g><path d="M930 196h66v40a33 22 0 0 1-66 0zM1062 196h66v40a33 22 0 0 1-66 0zM1194 196h66v40a33 22 0 0 1-66 0z" fill="#A9705F"/><path d="M996 196h66v40a33 22 0 0 1-66 0zM1128 196h66v40a33 22 0 0 1-66 0zM1260 196h66v40a33 22 0 0 1-66 0z" fill="#F1DCCF"/></g>
+</svg></section>
 <main>
-  <h1>Nodeble</h1>
-  <p>Nodeble Limited Partnership, Singapore</p>
-  <p><a href="mailto:services@nodeble.com.sg">services@nodeble.com.sg</a></p>
+<section class="row"><div class="art"><svg viewBox="0 0 900 620" role="img" aria-label="A person asks an agent on a phone and the agent answers">
+<rect width="900" height="620" fill="#A9705F"/><circle cx="450" cy="330" r="270" fill="#D9B3A2"/>
+<rect x="305" y="70" width="290" height="620" rx="38" fill="#3E2A26"/><rect x="323" y="88" width="254" height="600" rx="24" fill="#FBF5F0"/>
+<path d="M455 150h180a20 20 0 0 1 20 20v62a20 20 0 0 1-20 20H475a20 20 0 0 1-20-20z" fill="#F5D597"/><g stroke="#3E2A26" stroke-width="9" stroke-linecap="round"><path d="M482 184h140M482 216h88"/></g>
+<g class="b2"><path d="M245 310h230a20 20 0 0 1 20 20v88a20 20 0 0 1-20 20H265a20 20 0 0 1-20-20z" fill="#F1DCCF"/><g stroke="#A9705F" stroke-width="9" stroke-linecap="round"><path d="M274 346h180M274 375h150M274 404h96"/></g></g>
+<g class="queue"><g transform="translate(405 585) scale(1.5)"><use href="#bot" fill="#A9705F"/></g></g></svg></div>
+<div><h2>Your customers are asking agents.</h2><p>Muse, Dots and Duet can now handle everyday tasks for people.</p></div></section>
+<section class="row flip"><div class="art"><svg viewBox="0 0 900 620" role="img" aria-label="An agent working through a business website, ticking off each step">
+<rect width="900" height="620" fill="#F1DCCF"/><path d="M0 500Q300 430 900 490V620H0z" fill="#D9B3A2"/>
+<rect x="170" y="95" width="560" height="400" rx="14" fill="#FBF5F0"/><path d="M170 109a14 14 0 0 1 14-14h532a14 14 0 0 1 14 14v36H170z" fill="#3E2A26"/><g fill="#D9B3A2"><circle cx="198" cy="120" r="7"/><circle cx="222" cy="120" r="7"/><circle cx="246" cy="120" r="7"/></g>
+<rect x="205" y="180" width="190" height="280" fill="#A9705F"/><circle cx="300" cy="290" r="52" fill="#F5D597"/><path d="M205 400q95-70 190 0v60H205z" fill="#3E2A26"/>
+<g stroke="#D9B3A2" stroke-width="12" stroke-linecap="round"><path d="M500 215h180M500 305h140M500 395h165"/></g>
+<g fill="#F1DCCF"><circle cx="450" cy="215" r="24"/><circle cx="450" cy="305" r="24"/><circle cx="450" cy="395" r="24"/></g>
+<g fill="none" stroke="#3E2A26" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path class="t1" d="M439 215l8 9l15-18"/><path class="t2" d="M439 305l8 9l15-18"/><path class="t3" d="M439 395l8 9l15-18"/></g>
+<g class="queue"><g transform="translate(740 560) scale(-1.9 1.9)"><use href="#bot" fill="#A9705F"/></g></g></svg></div>
+<div><h2>Your website should be ready.</h2><p>We help agents find you, understand you and get things done on your site.</p></div></section>
 </main>
-</body>
-</html>
+<footer id="contact"><h2>Let’s open the door.</h2><a href="mailto:services@nodeble.com.sg">services@nodeble.com.sg</a>
+<p>Nodeble Limited Partnership, Singapore</p><small>Muse, Dots and Duet belong to their respective owners. Nodeble is not affiliated with them.</small></footer>
+</body></html>
