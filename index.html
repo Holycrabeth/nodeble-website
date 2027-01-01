@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Nodeble</title>
+<link rel="canonical" href="https://nodeble.com.sg/">
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg: #fbfbfa; --fg: #16181a; --muted: #5c6166; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #131516; --fg: #f1f2f2; --muted: #a0a6ab; }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    padding: 2rem clamp(1.5rem, 10vw, 9rem);
+    background: var(--bg);
+    color: var(--fg);
+    font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  h1 {
+    font-size: clamp(2.75rem, 9vw, 5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    margin-bottom: 1.25rem;
+  }
+  p { color: var(--muted); }
+  a { color: var(--fg); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Nodeble</h1>
+  <p>Nodeble Limited Partnership, Singapore</p>
+</main>
+</body>
+</html>
